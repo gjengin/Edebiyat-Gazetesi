@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Edebiyat Telgrafı — 1. sayfa · Ana baskı</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=UnifrakturMaguntia&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="layout-ana">
+  <nav class="site-nav" aria-label="Gazete sayfaları">
+    <a href="index.html" aria-current="page">1 · Ana baskı</a>
+    <a href="roportajlar.html">2 · Röportajlar</a>
+    <a href="arsiv.html">3 · Arşiv</a>
+    <a href="bulmaca.html">4 · Bulmaca bürosu</a>
+  </nav>
+
+  <div class="paper-stack">
+    <div class="paper">
+      <div class="sheet-fx" aria-hidden="true"></div>
+      <header class="masthead">
+        <p class="tagline">Osmanlıca ruha, Latin harfleriyle</p>
+        <h1>Edebiyat Telgrafı</h1>
+        <p class="tagline">Şiir, roman, tiyatro ve münakaşa — her on iki saatte taze mürekkep</p>
+        <figure class="masthead-strip">
+          <img
+            src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Galata_Bridge%2C_Constantinople%2C_Turkey-LCCN2001699444.jpg/960px-Galata_Bridge%2C_Constantinople%2C_Turkey-LCCN2001699444.jpg"
+            width="960"
+            height="360"
+            alt="Tarihî Galata Köprüsü ve İstanbul limanı"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>İstanbul, Galata — telgrafhane önünden manzara (arşiv fotoğrafı)</figcaption>
+        </figure>
+      </header>
+
+      <div class="meta-row">
+        <span id="dateLine"></span>
+        <span class="edition-badge" id="editionLabel"></span>
+        <span id="periodLine"></span>
+      </div>
+
+      <div class="ticker-wrap">
+        <div class="ticker">
+          <span>Son dakika: Orhan Veli şiirde kafiyeyi kaldırdı!</span>
+          <span>Divan-ı Hümayun münşîleri: “Yeni şiir tartışması devam ediyor.”</span>
+          <span>Telgraf hatları: Servet-i Fünûn sayısı gecikmeli — matbaa buharı yetersiz.</span>
+          <span>Son dakika: Orhan Veli şiirde kafiyeyi kaldırdı!</span>
+        </div>
+      </div>
+
+      <div class="columns">
+        <section>
+          <h2>Bugün Edebiyat Dünyasında</h2>
+          <div id="newsBlock"></div>
+
+          <h2>Yazarla söyleşi</h2>
+          <div id="interviewBlock"></div>
+
+          <h2>Haftanın şiiri</h2>
+          <div id="poemBlock"></div>
+        </section>
+
+        <aside class="sidebar">
+          <h2>Diğer sütunlar</h2>
+          <p class="byline" id="periodLineAside"></p>
+          <p>
+            Beş soruluk dönem testi ile günün beş harflik kelimesi
+            <strong><a href="bulmaca.html">4. sayfa — Bulmaca bürosu</a></strong> başlığı altında toplanmıştır.
+            Mürekkep kurumadan oraya geçiniz.
+          </p>
+          <p class="to-other-page">
+            Uzun söyleşiler ve ek fotoğraflar: <a href="roportajlar.html">2. sayfa</a> · Tarihî kupür ve gravürler:
+            <a href="arsiv.html">3. sayfa</a>
+          </p>
+        </aside>
+      </div>
+
+      <p class="footer-note">
+        Bu sayfa kurgudur; haberler ve röportajlar edebî bir oyun olarak yazılmıştır. On iki saatte bir baskı değişir.
+        Görseller açık lisanslı arşivlerden alınmıştır; açıklama metinleri redaksiyonumuza aittir.
+      </p>
+      <div class="page-curl" aria-hidden="true"></div>
+    </div>
+  </div>
+
+  <script src="gecis.js"></script>
+  <script src="telgraf.js"></script>
+  <script>
+    Telgraf.initHome();
+  </script>
+</body>
+</html>

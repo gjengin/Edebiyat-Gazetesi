@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Edebiyat Telgrafı — 4. sayfa · Bulmaca bürosu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=UnifrakturMaguntia&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <nav class="site-nav" aria-label="Gazete sayfaları">
+    <a href="index.html">1 · Ana baskı</a>
+    <a href="roportajlar.html">2 · Röportajlar</a>
+    <a href="arsiv.html">3 · Arşiv</a>
+    <a href="bulmaca.html" aria-current="page">4 · Bulmaca bürosu</a>
+  </nav>
+
+  <div class="paper-stack">
+    <div class="paper">
+      <header class="masthead">
+        <p class="tagline">Dördüncü sayfa</p>
+        <h1>Bulmaca bürosu</h1>
+        <p class="tagline">Kelime telgrafı ve dönem musahabeleri</p>
+      </header>
+
+      <div class="meta-row">
+        <span id="dateLine"></span>
+        <span class="edition-badge" id="editionLabel"></span>
+        <span id="periodLine"></span>
+      </div>
+
+      <div class="columns">
+        <section>
+          <h2>Beş soruda dönem</h2>
+          <p class="byline" id="quizPeriodIntro"></p>
+          <form id="quizForm"></form>
+          <div class="quiz-actions">
+            <button type="button" id="quizSubmit">Cevapları gönder</button>
+            <button type="button" id="quizReset">Temizle</button>
+          </div>
+          <p class="quiz-score" id="quizScore" hidden></p>
+          <p class="footer-note" style="margin-top: 1rem; text-align: left">
+            Ana haberler ve şiir sütunu için <a href="index.html">1. sayfaya</a> dönünüz.
+          </p>
+        </section>
+
+        <aside class="sidebar">
+          <h2>Günün beş harfi</h2>
+          <p class="wordle-hint" id="wordleHint"></p>
+          <div class="wordle-grid" id="wordleGrid" aria-label="Kelime ızgarası"></div>
+          <div class="wordle-actions">
+            <button type="button" id="wordleEnter">Denetle</button>
+            <button type="button" id="wordleBack">Sil</button>
+          </div>
+          <p class="byline" id="wordleMsg"></p>
+          <div class="kb-row" id="keyboard"></div>
+        </aside>
+      </div>
+
+      <p class="footer-note">
+        Kelime oyunu ve sorular, ana baskıdaki on iki saatlik telgraf döngüsüyle aynı anda yenilenir.
+      </p>
+    </div>
+  </div>
+
+  <script src="gecis.js"></script>
+  <script src="telgraf.js"></script>
+  <script>
+    Telgraf.initBulmaca();
+  </script>
+</body>
+</html>

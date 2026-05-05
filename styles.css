@@ -1,0 +1,1088 @@
+/* Edebiyat Telgrafı — eski gazete / sararmış kağıt */
+:root {
+  --paper: #e8dcc4;
+  --paper-edge: #d4c4a8;
+  --paper-dark: #c9b896;
+  --ink: #1c1612;
+  --ink-muted: #4a4036;
+  --accent: #7a1515;
+  --rule: #2f261f;
+  --shadow: rgba(18, 14, 10, 0.35);
+  --stain: rgba(139, 110, 70, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: #5c5246;
+  background-image:
+    radial-gradient(ellipse 120% 80% at 50% -20%, rgba(90, 78, 62, 0.5), transparent),
+    linear-gradient(180deg, #4a4238 0%, #3a342c 40%, #2e2822 100%);
+  color: var(--ink);
+  font-family: "Libre Baskerville", Georgia, serif;
+  font-size: 15px;
+  line-height: 1.58;
+  min-height: 100vh;
+  padding: 1.5rem 1rem 2.5rem;
+}
+
+/* Ahşap masa / zarf hissi */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.4;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23n)' opacity='.25'/%3E%3C/svg%3E");
+  z-index: 0;
+}
+
+.site-nav {
+  max-width: 1100px;
+  margin: 0 auto 1rem;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem 0.5rem;
+  font-family: "IM Fell English SC", "Libre Baskerville", serif;
+  font-size: 0.82rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.site-nav a {
+  color: #e8dcc8;
+  text-decoration: none;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid rgba(232, 220, 200, 0.35);
+  background: rgba(0, 0, 0, 0.25);
+  position: relative;
+  transition:
+    transform 0.22s ease,
+    background 0.28s ease,
+    border-color 0.28s ease,
+    box-shadow 0.28s ease;
+  animation: navDrop 0.45s ease backwards;
+}
+
+.site-nav a:nth-child(1) {
+  animation-delay: 0.04s;
+}
+.site-nav a:nth-child(2) {
+  animation-delay: 0.1s;
+}
+.site-nav a:nth-child(3) {
+  animation-delay: 0.16s;
+}
+.site-nav a:nth-child(4) {
+  animation-delay: 0.22s;
+}
+
+.site-nav a:hover {
+  background: rgba(232, 220, 200, 0.12);
+  border-color: rgba(232, 220, 200, 0.55);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.2);
+}
+
+.site-nav a:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.site-nav a[aria-current="page"] {
+  background: rgba(232, 220, 200, 0.2);
+  border-color: #e8dcc8;
+}
+
+.paper-stack {
+  max-width: 1100px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+  filter: drop-shadow(0 18px 32px var(--shadow));
+  animation: stackIn 0.55s ease-out both;
+}
+
+/* Altta ikinci “yaprak” */
+.paper-stack::after {
+  content: "";
+  position: absolute;
+  left: 8px;
+  right: -6px;
+  top: 10px;
+  bottom: -12px;
+  background: var(--paper-dark);
+  border: 1px solid #6a5c4a;
+  z-index: -1;
+  transform: rotate(0.4deg);
+  opacity: 0.85;
+}
+
+.paper {
+  position: relative;
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.03) 0%, transparent 8%, transparent 92%, rgba(0, 0, 0, 0.04) 100%),
+    linear-gradient(180deg, rgba(255, 250, 235, 0.35) 0%, transparent 12%),
+    radial-gradient(ellipse 70% 50% at 20% 30%, var(--stain), transparent 55%),
+    radial-gradient(ellipse 50% 40% at 85% 75%, rgba(100, 80, 50, 0.1), transparent 50%),
+    linear-gradient(170deg, #efe6d0 0%, var(--paper) 22%, #dccfb5 100%);
+  border: 1px solid #7a6b58;
+  padding: 0.65rem 1.35rem 2rem;
+  transform: rotate(-0.15deg);
+  animation: paperSettle 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+}
+
+/* Sararma & lif dokusu */
+.paper::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23p)' opacity='.09'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
+  z-index: 0;
+}
+
+/* Kenar yıpranması */
+.paper::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  pointer-events: none;
+  border: 1px solid rgba(60, 48, 36, 0.2);
+  box-shadow:
+    inset 0 0 40px rgba(80, 60, 40, 0.08),
+    inset 0 0 0 1px rgba(255, 252, 240, 0.25);
+  z-index: 1;
+}
+
+.paper > * {
+  position: relative;
+  z-index: 2;
+}
+
+.masthead {
+  text-align: center;
+  border-bottom: 3px double var(--rule);
+  padding-bottom: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.masthead h1 {
+  font-family: "UnifrakturMaguntia", "Times New Roman", serif;
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  font-weight: normal;
+  letter-spacing: 0.02em;
+  margin: 0.25rem 0 0;
+  line-height: 1.1;
+  color: var(--ink);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.25);
+  animation: titleRise 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+}
+
+.tagline {
+  font-family: "IM Fell English", Georgia, serif;
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--ink-muted);
+  margin: 0.35rem 0 0;
+  animation: fadeSoft 0.8s ease 0.35s both;
+}
+
+.masthead-strip {
+  margin: 0.5rem auto 0;
+  max-width: 720px;
+  border: 2px solid var(--rule);
+  overflow: hidden;
+  box-shadow: 2px 3px 0 rgba(0, 0, 0, 0.12);
+  animation: stripReveal 0.7s ease 0.2s both;
+}
+
+.masthead-strip img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 140px;
+  object-fit: cover;
+  filter: sepia(0.35) contrast(1.05) brightness(0.95);
+  mix-blend-mode: multiply;
+  transform-origin: center center;
+  animation: mastheadPan 14s ease-in-out infinite alternate;
+}
+
+.masthead-strip figcaption {
+  font-family: "IM Fell English SC", serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.4rem;
+  background: rgba(0, 0, 0, 0.06);
+  color: var(--ink-muted);
+}
+
+.meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: "IM Fell English SC", "Libre Baskerville", serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  border-bottom: 1px solid var(--rule);
+  padding: 0.45rem 0;
+  animation: fadeSoft 0.55s ease 0.45s both;
+}
+
+.edition-badge {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 0.15rem 0.5rem;
+  font-size: 0.72rem;
+  animation: badgeStamp 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.55s both;
+}
+
+.ticker-wrap {
+  overflow: hidden;
+  background: var(--ink);
+  color: #f0e6d0;
+  border: 1px solid var(--rule);
+  margin: 0.65rem 0 1rem;
+  font-family: "IM Fell English SC", serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  animation: tickerBar 0.45s ease 0.5s both;
+  transform-origin: top center;
+}
+
+.ticker {
+  display: flex;
+  white-space: nowrap;
+  animation: scroll 28s linear infinite;
+  padding: 0.35rem 0;
+}
+
+.ticker span {
+  padding: 0 3rem;
+}
+
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem 1.5rem;
+  align-items: start;
+}
+
+@media (max-width: 820px) {
+  .columns {
+    grid-template-columns: 1fr;
+  }
+}
+
+h2 {
+  font-family: "IM Fell English SC", serif;
+  font-size: 1rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border-top: 2px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  padding: 0.35rem 0;
+  margin: 0 0 0.65rem;
+  animation: headingRule 0.65s ease backwards;
+}
+
+section h2:nth-of-type(1) {
+  animation-delay: 0.15s;
+}
+section h2:nth-of-type(2) {
+  animation-delay: 0.22s;
+}
+section h2:nth-of-type(3) {
+  animation-delay: 0.3s;
+}
+
+aside h2 {
+  animation-delay: 0.18s;
+}
+
+h3 {
+  font-family: "IM Fell English", serif;
+  font-size: 1.05rem;
+  margin: 0 0 0.35rem;
+}
+
+.drop-cap::first-letter {
+  float: left;
+  font-family: "UnifrakturMaguntia", serif;
+  font-size: 3.2rem;
+  line-height: 0.85;
+  padding-right: 0.35rem;
+  margin-top: 0.1rem;
+  color: var(--accent);
+  animation: dropCapIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
+}
+
+.news-item,
+.interview-block {
+  margin-bottom: 1rem;
+  break-inside: avoid;
+}
+
+#newsBlock .news-item {
+  animation: columnRise 0.55s ease backwards;
+}
+
+#newsBlock .news-item:nth-child(1) {
+  animation-delay: 0.2s;
+}
+
+#newsBlock .news-item:nth-child(2) {
+  animation-delay: 0.32s;
+}
+
+#newsBlock .news-item:nth-child(3) {
+  animation-delay: 0.44s;
+}
+
+#interviewBlock .interview-block {
+  animation: columnRise 0.6s ease 0.38s backwards;
+}
+
+#poemBlock {
+  animation: fadeSoft 0.7s ease 0.48s both;
+}
+
+.news-item .kicker {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  font-weight: 700;
+  animation: kickerBlink 4s ease-in-out infinite;
+}
+
+.byline {
+  font-size: 0.8rem;
+  font-style: italic;
+  color: var(--ink-muted);
+  margin-top: 0.25rem;
+}
+
+/* Eski baskı fotoğrafı */
+.figure-print {
+  margin: 0.5rem 0;
+  border: 2px solid var(--rule);
+  background: #d8cbb8;
+  padding: 3px;
+  box-shadow: 3px 4px 0 rgba(0, 0, 0, 0.15);
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.figure-print:hover {
+  transform: translateY(-2px) rotate(0deg);
+  box-shadow: 5px 8px 14px rgba(0, 0, 0, 0.18);
+}
+
+.figure-print img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  filter: sepia(0.45) contrast(1.08) brightness(0.92) saturate(0.85);
+  mix-blend-mode: multiply;
+  transition: transform 5s ease-out;
+}
+
+.figure-print:hover img {
+  transform: scale(1.05);
+}
+
+.figure-print figcaption {
+  font-family: "IM Fell English SC", serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.35rem 0.25rem 0.15rem;
+  color: var(--ink-muted);
+  line-height: 1.35;
+}
+
+.photo-placeholder {
+  border: 2px dashed var(--rule);
+  background: repeating-linear-gradient(
+    135deg,
+    #e0d4bc,
+    #e0d4bc 6px,
+    #d2c4a8 6px,
+    #d2c4a8 12px
+  );
+  aspect-ratio: 4/3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "IM Fell English SC", serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-align: center;
+  padding: 0.5rem;
+  color: var(--ink-muted);
+  margin: 0.5rem 0;
+}
+
+.poem {
+  font-style: italic;
+  white-space: pre-wrap;
+  border-left: 3px solid var(--accent);
+  padding-left: 0.85rem;
+  margin: 0.5rem 0;
+}
+
+.poem cite {
+  display: block;
+  margin-top: 0.5rem;
+  font-style: normal;
+  font-size: 0.85rem;
+  font-family: "IM Fell English SC", serif;
+}
+
+.sidebar {
+  border: 1px solid var(--rule);
+  padding: 0.85rem;
+  background: rgba(255, 255, 255, 0.22);
+  box-shadow: inset 0 0 24px rgba(80, 60, 40, 0.06);
+  animation: sidebarSlide 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
+}
+
+.sidebar h2 {
+  margin-top: 0;
+}
+
+.sidebar .to-other-page {
+  margin: 0.5rem 0 0;
+  font-size: 0.82rem;
+}
+
+.sidebar .to-other-page a {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.wordle-section {
+  margin-top: 0.75rem;
+}
+
+.wordle-hint {
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  margin-bottom: 0.5rem;
+}
+
+.wordle-grid {
+  display: grid;
+  grid-template-rows: repeat(6, 1fr);
+  gap: 4px;
+  margin-bottom: 0.5rem;
+  perspective: 320px;
+}
+
+.wordle-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+}
+
+.wordle-cell {
+  aspect-ratio: 1;
+  border: 2px solid #5c4f42;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "IM Fell English SC", serif;
+  font-size: 1.15rem;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.35);
+  transition:
+    transform 0.12s ease,
+    background 0.25s ease,
+    border-color 0.25s ease,
+    color 0.2s ease;
+}
+
+.wordle-cell.filled {
+  border-color: var(--ink);
+}
+
+.wordle-cell.correct {
+  background: #2d5a27;
+  color: #fff;
+  border-color: #1e3f1a;
+  animation: cellReveal 0.35s ease;
+}
+
+.wordle-cell.present {
+  background: #8b6914;
+  color: #fff;
+  border-color: #6b5010;
+  animation: cellReveal 0.35s ease;
+}
+
+.wordle-cell.absent {
+  background: #4a4540;
+  color: #e8e0d5;
+  border-color: #3a3632;
+  animation: cellReveal 0.35s ease;
+}
+
+.wordle-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.5rem;
+}
+
+.wordle-actions button,
+.quiz-actions button {
+  font-family: "Libre Baskerville", serif;
+  font-size: 0.8rem;
+  padding: 0.35rem 0.65rem;
+  cursor: pointer;
+  background: #f2ead8;
+  border: 2px solid var(--rule);
+}
+
+.wordle-actions button:hover,
+.quiz-actions button:hover {
+  background: #fff;
+}
+
+.kb-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  justify-content: center;
+  margin-top: 0.5rem;
+}
+
+.kb-key {
+  min-width: 1.65rem;
+  padding: 0.25rem 0.35rem;
+  font-size: 0.7rem;
+  font-family: "IM Fell English SC", serif;
+  border: 1px solid var(--rule);
+  background: #e5dcc8;
+  cursor: pointer;
+  text-transform: uppercase;
+  transition:
+    transform 0.12s ease,
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.kb-key:hover:not(.correct):not(.present):not(.absent) {
+  transform: translateY(-1px);
+  background: #f0e8d4;
+}
+
+.kb-key:active {
+  transform: translateY(1px);
+}
+
+.kb-key.wide {
+  min-width: 3.2rem;
+}
+
+.kb-key.correct {
+  background: #2d5a27;
+  color: #fff;
+  border-color: #1e3f1a;
+}
+
+.kb-key.present {
+  background: #8b6914;
+  color: #fff;
+}
+
+.kb-key.absent {
+  background: #8a8580;
+  color: #eee;
+}
+
+.quiz-q {
+  margin-bottom: 0.85rem;
+  font-size: 0.88rem;
+}
+
+.quiz-q label {
+  display: block;
+  margin: 0.25rem 0 0 0.35rem;
+  cursor: pointer;
+}
+
+.quiz-score {
+  font-family: "IM Fell English SC", serif;
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.footer-note {
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+  margin-top: 1.5rem;
+  border-top: 1px solid var(--rule);
+  padding-top: 0.75rem;
+  font-style: italic;
+}
+
+figure {
+  margin: 0;
+}
+
+/* —— Ek sayfalar: röportaj & arşiv —— */
+.page-lead {
+  font-size: 1.02rem;
+  max-width: 52ch;
+  margin: 0 auto 1.25rem;
+  text-align: center;
+  font-style: italic;
+  color: var(--ink-muted);
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.25rem;
+}
+
+.card {
+  border: 1px solid var(--rule);
+  padding: 0.75rem;
+  background: rgba(255, 255, 255, 0.2);
+  transition:
+    transform 0.28s ease,
+    box-shadow 0.28s ease;
+  animation: columnRise 0.55s ease backwards;
+}
+
+.card:nth-child(1) {
+  animation-delay: 0.08s;
+}
+
+.card:nth-child(2) {
+  animation-delay: 0.18s;
+}
+
+.card:nth-child(3) {
+  animation-delay: 0.28s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 4px 10px 18px rgba(0, 0, 0, 0.12);
+}
+
+.card h3 {
+  margin-top: 0;
+}
+
+.archive-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.archive-item {
+  border: 1px solid var(--rule);
+  padding: 0.5rem;
+  background: rgba(0, 0, 0, 0.03);
+  transition:
+    transform 0.28s ease,
+    box-shadow 0.28s ease;
+  animation: columnRise 0.5s ease backwards;
+}
+
+.archive-item:nth-child(1) {
+  animation-delay: 0.06s;
+}
+.archive-item:nth-child(2) {
+  animation-delay: 0.1s;
+}
+.archive-item:nth-child(3) {
+  animation-delay: 0.14s;
+}
+.archive-item:nth-child(4) {
+  animation-delay: 0.18s;
+}
+.archive-item:nth-child(5) {
+  animation-delay: 0.22s;
+}
+.archive-item:nth-child(6) {
+  animation-delay: 0.26s;
+}
+
+.archive-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 3px 8px 14px rgba(0, 0, 0, 0.1);
+}
+
+.archive-item img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border: 1px solid #5c4f42;
+  filter: sepia(0.4) contrast(1.05);
+  mix-blend-mode: multiply;
+  transition: transform 0.4s ease;
+}
+
+.archive-item:hover img {
+  transform: scale(1.04);
+}
+
+.archive-item p {
+  font-size: 0.78rem;
+  margin: 0.45rem 0 0;
+  line-height: 1.45;
+}
+
+.archive-item a {
+  color: var(--accent);
+  font-size: 0.72rem;
+  word-break: break-all;
+}
+
+.lede {
+  font-size: 1.05rem;
+  margin: 0 0 1rem;
+}
+
+.footer-note a,
+.sidebar a,
+.page-lead a {
+  transition: color 0.2s ease, text-underline-offset 0.2s ease;
+  text-underline-offset: 3px;
+}
+
+.footer-note a:hover,
+.sidebar a:hover {
+  color: var(--accent);
+}
+
+/* —— Anahtar kareler —— */
+@keyframes stackIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes paperSettle {
+  from {
+    opacity: 0;
+    transform: rotate(-1.1deg) translateY(22px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(-0.15deg) translateY(0) scale(1);
+  }
+}
+
+@keyframes titleRise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+    letter-spacing: 0.12em;
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    letter-spacing: 0.02em;
+  }
+}
+
+@keyframes fadeSoft {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes stripReveal {
+  from {
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes mastheadPan {
+  from {
+    transform: scale(1.06);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes badgeStamp {
+  0% {
+    opacity: 0;
+    transform: scale(0.6) rotate(-6deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes tickerBar {
+  from {
+    opacity: 0;
+    transform: scaleY(0.3);
+  }
+  to {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+
+@keyframes headingRule {
+  from {
+    opacity: 0;
+    letter-spacing: 0.22em;
+    padding-left: 0.5rem;
+  }
+  to {
+    opacity: 1;
+    letter-spacing: 0.12em;
+    padding-left: 0;
+  }
+}
+
+@keyframes dropCapIn {
+  from {
+    opacity: 0;
+    transform: translateY(0.2em);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes columnRise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sidebarSlide {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes kickerBlink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.72;
+  }
+}
+
+@keyframes navDrop {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cellReveal {
+  from {
+    transform: rotateX(-90deg);
+    opacity: 0.5;
+  }
+  to {
+    transform: rotateX(0);
+    opacity: 1;
+  }
+}
+
+/* Ana sayfa: mürekkep lekeleri + köşe kıvrımı */
+.layout-ana .paper {
+  overflow: visible;
+}
+
+.layout-ana .paper > .sheet-fx {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 160px 100px at 5% 16%, rgba(38, 24, 55, 0.12), transparent 58%),
+    radial-gradient(ellipse 110px 75px at 90% 10%, rgba(28, 22, 16, 0.1), transparent 52%),
+    radial-gradient(ellipse 130px 110px at 94% 85%, rgba(32, 20, 12, 0.13), transparent 55%),
+    radial-gradient(ellipse 90px 60px at 16% 78%, rgba(18, 22, 38, 0.07), transparent 52%);
+  mix-blend-mode: multiply;
+  animation: inkDrift 16s ease-in-out infinite alternate;
+}
+
+.layout-ana .paper > .page-curl {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 48px;
+  height: 48px;
+  z-index: 5;
+  pointer-events: none;
+  animation: curlSettle 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.45s both;
+}
+
+.layout-ana .page-curl::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+  background: linear-gradient(226deg, transparent 41%, rgba(42, 30, 20, 0.32) 41%, rgba(18, 12, 10, 0.45) 100%);
+}
+
+.layout-ana .page-curl::after {
+  content: "";
+  position: absolute;
+  right: 3px;
+  bottom: 3px;
+  width: 42px;
+  height: 42px;
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+  background: linear-gradient(232deg, transparent 45%, #c9b89a 45%, var(--paper) 90%);
+  filter: drop-shadow(-4px 4px 6px rgba(0, 0, 0, 0.2));
+}
+
+@keyframes inkDrift {
+  from {
+    opacity: 0.78;
+    transform: translate(0, 0) scale(1);
+  }
+  to {
+    opacity: 1;
+    transform: translate(5px, -4px) scale(1.03);
+  }
+}
+
+@keyframes curlSettle {
+  from {
+    opacity: 0;
+    transform: translate(10px, 10px) scale(0.85) rotate(8deg);
+  }
+  to {
+    opacity: 1;
+    transform: translate(0, 0) scale(1) rotate(0);
+  }
+}
+
+/* Dahili sayfa linki: hafif kapanış */
+@keyframes pageLeave {
+  to {
+    opacity: 0;
+    transform: translateY(16px) scale(0.982) rotate(-0.4deg);
+    filter: blur(2px);
+  }
+}
+
+html.is-page-leaving .paper-stack {
+  animation: pageLeave 0.3s ease-in forwards !important;
+  pointer-events: none;
+}
+
+html.is-page-leaving .site-nav {
+  opacity: 0;
+  transition: opacity 0.22s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .ticker {
+    animation: none;
+  }
+
+  .masthead-strip img {
+    animation: none;
+  }
+
+  .news-item .kicker {
+    animation: none;
+  }
+
+  .layout-ana .paper > .sheet-fx {
+    animation: none !important;
+  }
+
+  .layout-ana .paper > .page-curl {
+    animation: none !important;
+  }
+
+  html.is-page-leaving .paper-stack {
+    animation: none !important;
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+  }
+}
