@@ -581,6 +581,11 @@ h3 {
   background: #fff;
 }
 
+.wordle-actions button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
 .kb-row {
   display: flex;
   flex-wrap: wrap;
@@ -642,6 +647,25 @@ h3 {
   display: block;
   margin: 0.25rem 0 0 0.35rem;
   cursor: pointer;
+  border-radius: 4px;
+  padding: 0.15rem 0.25rem;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.quiz-q label.quiz-correct {
+  background: rgba(45, 90, 39, 0.2);
+  color: #1f3f1b;
+}
+
+.quiz-q label.quiz-wrong {
+  background: rgba(138, 26, 26, 0.2);
+  color: #5f1111;
+}
+
+.quiz-q label.quiz-right-answer {
+  background: rgba(45, 90, 39, 0.15);
+  color: #1f3f1b;
+  outline: 1px dashed #2d5a27;
 }
 
 .quiz-score {

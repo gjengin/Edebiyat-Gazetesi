@@ -6,6 +6,7 @@
 
   const EDITION_MS = 12 * 60 * 60 * 1000;
   const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
+  const WORDLE_LEN = 5;
 
   const WEEKLY_POEMS = [
     {
@@ -187,7 +188,7 @@
         ],
       },
       poem: null,
-      word: "millet",
+      word: "vatan",
       wordHint: "Gökalp ve Akif’in ortak vurgusu: beş harf.",
       quizPeriod: PERIODS[2],
       quiz: [
@@ -352,7 +353,7 @@
         const opts = item.opts
           .map(
             (o, oi) => `
-              <label><input type="radio" name="q${qi}" value="${oi}" /> ${o}</label>`
+              <label data-q="${qi}" data-opt="${oi}"><input type="radio" name="q${qi}" value="${oi}" /> ${o}</label>`
           )
           .join("");
         return `<div class="quiz-q"><strong>${qi + 1}.</strong> ${item.q}${opts}</div>`;
@@ -360,6 +361,9 @@
       .join("");
     const score = document.getElementById("quizScore");
     if (score) score.hidden = true;
+    document.querySelectorAll("#quizForm label").forEach((l) => {
+      l.classList.remove("quiz-correct", "quiz-wrong", "quiz-right-answer");
+    });
   }
 
   const TR_KEYS = ["E", "R", "T", "Y", "U", "I", "O", "P", "Ğ", "Ü", "A", "S", "D", "F", "G", "H", "J", "K", "L", "Ş", "İ", "Z", "C", "V", "B", "N", "M", "Ö", "Ç"];
@@ -380,18 +384,23 @@
     return m;
   }
 
+  function normalizeWordleWord(word) {
+    const chars = Array.from(trLower(word || ""));
+    return chars.slice(0, WORDLE_LEN).join("");
+  }
+
   function scoreGuess(guess, target) {
     const g = trLower(guess);
     const t = trLower(target);
-    const res = Array(5).fill("absent");
+    const res = Array(WORDLE_LEN).fill("absent");
     const tCount = letterCounts(t);
-    for (let i = 0; i < 5; i++) {
+    for (let i = 0; i < WORDLE_LEN; i++) {
       if (g[i] === t[i]) {
         res[i] = "correct";
         tCount[g[i]]--;
       }
     }
-    for (let i = 0; i < 5; i++) {
+    for (let i = 0; i < WORDLE_LEN; i++) {
       if (res[i] === "correct") continue;
       if (tCount[g[i]] > 0) {
         res[i] = "present";
@@ -409,7 +418,7 @@
       const rowEl = document.createElement("div");
       rowEl.className = "wordle-row";
       rowEl.dataset.r = String(r);
-      for (let c = 0; c < 5; c++) {
+      for (let c = 0; c < WORDLE_LEN; c++) {
         const cell = document.createElement("div");
         cell.className = "wordle-cell";
         cell.dataset.c = String(c);
@@ -423,14 +432,14 @@
     const rowEl = document.querySelector(`.wordle-row[data-r="${r}"]`);
     if (!rowEl) return;
     const cells = rowEl.querySelectorAll(".wordle-cell");
-    for (let c = 0; c < 5; c++) {
+    for (let c = 0; c < WORDLE_LEN; c++) {
       cells[c].textContent = guess[c].toLocaleUpperCase("tr-TR");
       cells[c].classList.add("filled", states[c]);
     }
   }
 
   function updateKeyboard(states, guess) {
-    for (let i = 0; i < 5; i++) {
+    for (let i = 0; i < WORDLE_LEN; i++) {
       const ch = trLower(guess[i]);
       const k = document.querySelector(`.kb-key[data-l="${CSS.escape(ch)}"]`);
       if (!k) continue;
@@ -486,8 +495,8 @@
       submitGuess();
       return;
     }
-    if (col < 5) {
-      if (!grid[row]) grid[row] = ["", "", "", "", ""];
+    if (col < WORDLE_LEN) {
+      if (!grid[row]) grid[row] = Array(WORDLE_LEN).fill("");
       grid[row][col] = k;
       col++;
       syncCells();
@@ -496,8 +505,8 @@
 
   function submitGuess() {
     const msg = document.getElementById("wordleMsg");
-    if (col !== 5) {
-      if (msg) msg.textContent = "Beş harf tamamlanmalı.";
+    if (col !== WORDLE_LEN) {
+      if (msg) msg.textContent = "Kelime tamamlanmalı (5 harf).";
       return;
     }
     const guess = grid[row].join("");
@@ -506,10 +515,18 @@
     updateKeyboard(states, guess);
     if (trLower(guess) === trLower(targetWord)) {
       done = true;
-      if (msg) msg.textContent = "Mükemmel — telgrafınız doğru adrese ulaştı!";
+      if (msg) msg.textContent = "Tebrikler! Doğru bildiniz, baskı tamamlandı.";
+      const enter = document.getElementById("wordleEnter");
+      const back = document.getElementById("wordleBack");
+      if (enter) enter.disabled = true;
+      if (back) back.disabled = true;
     } else if (row === 5) {
       done = true;
       if (msg) msg.textContent = "Baskı bitti. Doğru kelime: " + targetWord.toLocaleUpperCase("tr-TR");
+      const enter = document.getElementById("wordleEnter");
+      const back = document.getElementById("wordleBack");
+      if (enter) enter.disabled = true;
+      if (back) back.disabled = true;
     } else {
       row++;
       col = 0;
@@ -522,13 +539,17 @@
     const msg = document.getElementById("wordleMsg");
     const gridHost = document.getElementById("wordleGrid");
     if (!gridHost) return;
-    targetWord = word;
+    targetWord = normalizeWordleWord(word);
     if (hintEl) hintEl.textContent = hint;
     if (msg) msg.textContent = "";
-    grid = Array.from({ length: 6 }, () => ["", "", "", "", ""]);
+    grid = Array.from({ length: 6 }, () => Array(WORDLE_LEN).fill(""));
     row = 0;
     col = 0;
     done = false;
+    const enter = document.getElementById("wordleEnter");
+    const back = document.getElementById("wordleBack");
+    if (enter) enter.disabled = false;
+    if (back) back.disabled = false;
     buildGrid();
     buildKeyboard();
     syncCells();
@@ -580,9 +601,22 @@
       submit.onclick = () => {
         const { data } = editionToData();
         let score = 0;
+        document.querySelectorAll("#quizForm label").forEach((l) => {
+          l.classList.remove("quiz-correct", "quiz-wrong", "quiz-right-answer");
+        });
         data.quiz.forEach((item, qi) => {
           const sel = document.querySelector(`input[name="q${qi}"]:checked`);
-          if (sel && Number(sel.value) === item.a) score++;
+          const selectedVal = sel ? Number(sel.value) : -1;
+          const selectedLabel = document.querySelector(`#quizForm label[data-q="${qi}"][data-opt="${selectedVal}"]`);
+          const rightLabel = document.querySelector(`#quizForm label[data-q="${qi}"][data-opt="${item.a}"]`);
+
+          if (selectedVal === item.a) {
+            score++;
+            if (selectedLabel) selectedLabel.classList.add("quiz-correct");
+          } else {
+            if (selectedLabel) selectedLabel.classList.add("quiz-wrong");
+            if (rightLabel) rightLabel.classList.add("quiz-right-answer");
+          }
         });
         const out = document.getElementById("quizScore");
         if (out) {
@@ -594,6 +628,9 @@
     if (reset)
       reset.onclick = () => {
         document.querySelectorAll('#quizForm input[type="radio"]').forEach((r) => (r.checked = false));
+        document.querySelectorAll("#quizForm label").forEach((l) => {
+          l.classList.remove("quiz-correct", "quiz-wrong", "quiz-right-answer");
+        });
         const out = document.getElementById("quizScore");
         if (out) out.hidden = true;
       };
